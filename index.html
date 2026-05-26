@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>玄穹智核｜BNB链赛博AI项目</title>
+  <style>
+    :root {
+      --bg: #02030a;
+      --panel: rgba(8, 11, 25, 0.78);
+      --panel-strong: rgba(12, 16, 34, 0.94);
+      --text: #f4fbff;
+      --muted: #8fa5c4;
+      --gold: #f3ba2f;
+      --cyan: #00f5ff;
+      --pink: #ff2bd6;
+      --violet: #8f3dff;
+      --green: #39ff88;
+      --red: #ff315a;
+      --line: rgba(0, 245, 255, 0.22);
+      --shadow: 0 0 36px rgba(0, 245, 255, 0.16), 0 28px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 43, 214, 0.22), transparent 25%),
+        radial-gradient(circle at 84% 18%, rgba(0, 245, 255, 0.20), transparent 28%),
+        radial-gradient(circle at 64% 78%, rgba(243, 186, 47, 0.13), transparent 24%),
+        linear-gradient(135deg, #02030a 0%, #070016 36%, #071226 68%, #02030a 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 43, 214, 0.05) 1px, transparent 1px),
+        linear-gradient(transparent 96%, rgba(255, 255, 255, 0.06) 100%);
+      background-size: 42px 42px, 42px 42px, 100% 6px;
+      mask-image: radial-gradient(circle at center, black 0%, transparent 82%);
+      z-index: -3;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.12;
+      mix-blend-mode: screen;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.12) 0px,
+        rgba(255,255,255,0.12) 1px,
+        transparent 2px,
+        transparent 5px
+      );
+      animation: scanline 7s linear infinite;
+    }
+
+    @keyframes scanline {
+      from { transform: translateY(-24px); }
+      to { transform: translateY(24px); }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: -2;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 340px;
+      height: 340px;
+      top: 8%;
+      left: -120px;
+      background: rgba(255, 43, 214, 0.18);
+      box-shadow: 0 0 120px rgba(255, 43, 214, 0.22);
+    }
+
+    .orb.two {
+      width: 460px;
+      height: 460px;
+      right: -180px;
+      bottom: 2%;
+      background: rgba(0, 245, 255, 0.13);
+      box-shadow: 0 0 140px rgba(0, 245, 255, 0.22);
+      animation-delay: -4s;
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(54px, -38px, 0) scale(1.12); }
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: rgba(2, 3, 10, 0.76);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 1000;
+      letter-spacing: 0.18em;
+      text-shadow: 0 0 16px rgba(0, 245, 255, 0.55);
+    }
+
+    .sigil {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px 16px 4px 16px;
+      background:
+        linear-gradient(135deg, var(--cyan), var(--pink) 58%, var(--gold));
+      box-shadow: 0 0 24px rgba(0, 245, 255, 0.45), 0 0 42px rgba(255, 43, 214, 0.28);
+      display: grid;
+      place-items: center;
+      color: #02030a;
+      font-weight: 1000;
+      transform: skew(-8deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 14px var(--cyan);
+    }
+
+    .wallet-btn, .primary-btn, .ghost-btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      border-radius: 4px 18px 4px 18px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wallet-btn::before, .primary-btn::before, .ghost-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-110%) skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+      transition: 0.55s ease;
+    }
+
+    .wallet-btn:hover::before, .primary-btn:hover::before, .ghost-btn:hover::before {
+      transform: translateX(110%) skewX(-18deg);
+    }
+
+    .wallet-btn {
+      padding: 11px 18px;
+      color: #02030a;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      font-weight: 1000;
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.32), 0 0 34px rgba(255, 43, 214, 0.18);
+    }
+
+    .wallet-btn:hover, .primary-btn:hover, .ghost-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 92px 22px 58px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(0, 245, 255, 0.38);
+      border-radius: 999px;
+      color: #e7fdff;
+      background: rgba(0, 245, 255, 0.08);
+      box-shadow: 0 0 24px rgba(0, 245, 255, 0.12) inset;
+      font-size: 13px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px var(--green), 0 0 38px var(--green);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    h1 {
+      position: relative;
+      font-size: clamp(44px, 7.4vw, 92px);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      filter: drop-shadow(0 0 26px rgba(0, 245, 255, 0.16));
+    }
+
+    h1::after {
+      content: "让AI智能体\A在链上签署命运";
+      white-space: pre;
+      position: absolute;
+      inset: 0;
+      color: rgba(255, 43, 214, 0.45);
+      transform: translate(3px, 2px);
+      z-index: -1;
+      clip-path: polygon(0 8%, 100% 0, 100% 22%, 0 30%, 0 62%, 100% 55%, 100% 72%, 0 82%);
+      animation: glitch 3.2s infinite steps(1);
+    }
+
+    @keyframes glitch {
+      0%, 88%, 100% { transform: translate(3px, 2px); opacity: 0.25; }
+      90% { transform: translate(-5px, 1px); opacity: 0.8; }
+      93% { transform: translate(6px, -3px); opacity: 0.55; }
+      96% { transform: translate(-2px, 4px); opacity: 0.7; }
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #ffffff 0%, var(--cyan) 25%, var(--pink) 58%, var(--gold) 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.9;
+      max-width: 680px;
+      text-shadow: 0 0 16px rgba(0, 245, 255, 0.08);
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      padding: 15px 24px;
+      color: #02030a;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      font-size: 15px;
+      font-weight: 1000;
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.28), 0 0 42px rgba(255, 43, 214, 0.18);
+    }
+
+    .ghost-btn {
+      padding: 14px 22px;
+      color: var(--text);
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(0,245,255,0.32);
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: inset 0 0 22px rgba(0, 245, 255, 0.07);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 570px;
+      border: 1px solid rgba(0, 245, 255, 0.32);
+      border-radius: 8px 46px 8px 46px;
+      background:
+        linear-gradient(135deg, rgba(0,245,255,0.12), transparent 22%, rgba(255,43,214,0.1) 76%, transparent),
+        linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(255, 43, 214, 0.24);
+      border-radius: 6px 34px 6px 34px;
+      clip-path: polygon(0 0, 86% 0, 100% 14%, 100% 100%, 14% 100%, 0 86%);
+    }
+
+    .hero-card::after {
+      content: "BNB // AI // AGENT // PROTOCOL";
+      position: absolute;
+      top: 18px;
+      right: -64px;
+      transform: rotate(38deg);
+      color: rgba(0, 245, 255, 0.18);
+      letter-spacing: 0.28em;
+      font-size: 12px;
+      font-weight: 1000;
+    }
+
+    .core {
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      transform: translate(-50%, -50%);
+      width: 245px;
+      height: 245px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 42% 38%, #ffffff 0%, var(--cyan) 12%, rgba(255, 43, 214, 0.2) 38%, transparent 70%),
+        conic-gradient(from 90deg, transparent, rgba(0, 245, 255, 0.72), transparent, rgba(255, 43, 214, 0.68), transparent, rgba(243, 186, 47, 0.56), transparent);
+      box-shadow: 0 0 84px rgba(0, 245, 255, 0.32), 0 0 120px rgba(255, 43, 214, 0.20), inset 0 0 60px rgba(255,255,255,0.12);
+      animation: rotate 13s linear infinite;
+    }
+
+    .core::after {
+      content: "玄穹智核";
+      position: absolute;
+      inset: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #02030a;
+      background: linear-gradient(135deg, #eaffff, var(--cyan));
+      font-weight: 1000;
+      letter-spacing: 0.16em;
+      box-shadow: inset 0 0 26px rgba(255, 43, 214, 0.25);
+      animation: counter 13s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes counter {
+      to { transform: rotate(-360deg); }
+    }
+
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      width: 400px;
+      height: 400px;
+      transform: translate(-50%, -50%);
+      border: 1px dashed rgba(0, 245, 255, 0.38);
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(0, 245, 255, 0.08);
+    }
+
+    .node {
+      position: absolute;
+      width: 132px;
+      padding: 12px;
+      border: 1px solid rgba(0,245,255,0.25);
+      border-radius: 4px 18px 4px 18px;
+      background: rgba(2, 3, 10, 0.78);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 0 24px rgba(0,245,255,0.12), 0 12px 36px rgba(0,0,0,0.28);
+    }
+
+    .node b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--cyan);
+      font-size: 13px;
+      text-shadow: 0 0 12px var(--cyan);
+    }
+
+    .node.n1 { top: 58px; left: 52px; }
+    .node.n2 { top: 88px; right: 38px; }
+    .node.n3 { bottom: 110px; left: 46px; }
+    .node.n4 { bottom: 78px; right: 56px; }
+
+    .ticker {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      padding: 18px;
+      border-radius: 4px 24px 4px 24px;
+      background: rgba(0,0,0,0.36);
+      border: 1px solid rgba(255,43,214,0.22);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      box-shadow: inset 0 0 24px rgba(255, 43, 214, 0.08);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .metric strong {
+      color: #e9feff;
+      font-size: 20px;
+      text-shadow: 0 0 14px var(--cyan);
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 60px 22px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      letter-spacing: -0.05em;
+      color: #f7fdff;
+      text-shadow: 0 0 24px rgba(0,245,255,0.24);
+    }
+
+    .section-head p {
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      padding: 24px;
+      min-height: 230px;
+      border: 1px solid rgba(0,245,255,0.20);
+      border-radius: 4px 28px 4px 28px;
+      background:
+        linear-gradient(145deg, rgba(0,245,255,0.08), transparent 28%, rgba(255,43,214,0.06)),
+        var(--panel);
+      box-shadow: 0 0 24px rgba(0,245,255,0.08), 0 16px 55px rgba(0,0,0,0.28);
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 43, 214, 0.48);
+      box-shadow: 0 0 30px rgba(255,43,214,0.16), 0 18px 60px rgba(0,0,0,0.38);
+      transform: translateY(-2px);
+      transition: 0.25s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -72px;
+      bottom: -72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 43, 214, 0.22), transparent 66%);
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 7px 10px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid rgba(0, 245, 255, 0.28);
+      font-size: 12px;
+      font-weight: 900;
+      text-shadow: 0 0 12px rgba(0, 245, 255, 0.55);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+
+    .card p, .timeline p, .console p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .protocol-wall {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .terminal {
+      border: 1px solid rgba(57, 255, 136, 0.28);
+      border-radius: 4px 32px 4px 32px;
+      background: rgba(0, 5, 9, 0.88);
+      box-shadow: 0 0 32px rgba(57, 255, 136, 0.10), var(--shadow);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(57,255,136,0.16);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(57,255,136,0.035);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .dot:nth-child(2) { background: var(--gold); }
+    .dot:nth-child(3) { background: var(--green); }
+
+    pre {
+      padding: 22px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #baffd3;
+      font-size: 14px;
+      line-height: 1.8;
+      text-shadow: 0 0 12px rgba(57,255,136,0.22);
+    }
+
+    .stack-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stack-item {
+      padding: 18px 20px;
+      border-radius: 4px 22px 4px 22px;
+      border: 1px solid rgba(0,245,255,0.18);
+      background: var(--panel-strong);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      box-shadow: inset 0 0 22px rgba(0,245,255,0.04);
+    }
+
+    .index {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px 12px 4px 12px;
+      display: grid;
+      place-items: center;
+      color: #02030a;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      font-weight: 1000;
+      box-shadow: 0 0 18px rgba(0,245,255,0.32);
+    }
+
+    .stack-item h3 {
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .stack-item p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .doc-panel {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .doc-intro, .doc-card {
+      border: 1px solid rgba(0,245,255,0.20);
+      border-radius: 4px 30px 4px 30px;
+      background:
+        linear-gradient(145deg, rgba(0,245,255,0.08), transparent 32%, rgba(255,43,214,0.06)),
+        var(--panel);
+      box-shadow: 0 0 26px rgba(0,245,255,0.08), 0 16px 55px rgba(0,0,0,0.28);
+    }
+
+    .doc-intro {
+      padding: 28px;
+    }
+
+    .doc-intro h3 {
+      font-size: 28px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 20px rgba(0,245,255,0.22);
+    }
+
+    .doc-intro p, .doc-card p, .doc-card li {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .doc-code {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 4px 20px 4px 20px;
+      border: 1px solid rgba(57,255,136,0.22);
+      background: rgba(0, 5, 9, 0.72);
+      color: #baffd3;
+      font-size: 13px;
+      line-height: 1.8;
+      text-shadow: 0 0 12px rgba(57,255,136,0.24);
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .doc-card {
+      padding: 20px;
+      min-height: 178px;
+    }
+
+    .doc-card b {
+      display: inline-flex;
+      margin-bottom: 10px;
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0,245,255,0.48);
+    }
+
+    .doc-card ul {
+      padding-left: 18px;
+    }
+
+    .phase {
+      padding: 22px;
+      border-radius: 4px 26px 4px 26px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,43,214,0.20);
+      box-shadow: inset 0 0 26px rgba(255,43,214,0.05);
+    }
+
+    .phase strong {
+      display: block;
+      color: var(--pink);
+      margin-bottom: 10px;
+      text-shadow: 0 0 14px rgba(255,43,214,0.5);
+    }
+
+    .console {
+      padding: 30px;
+      border-radius: 6px 38px 6px 38px;
+      background:
+        linear-gradient(135deg, rgba(0,245,255,0.12), rgba(255,43,214,0.08)),
+        rgba(255,255,255,0.04);
+      border: 1px solid rgba(0, 245, 255, 0.30);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .console h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      margin-bottom: 16px;
+      letter-spacing: -0.05em;
+      text-shadow: 0 0 24px rgba(0,245,255,0.22);
+    }
+
+    .command-box {
+      padding: 20px;
+      border-radius: 4px 24px 4px 24px;
+      background: rgba(0,0,0,0.38);
+      border: 1px solid rgba(255,43,214,0.24);
+      box-shadow: inset 0 0 24px rgba(255,43,214,0.06);
+    }
+
+    .command-box label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .command-box input {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid rgba(0,245,255,0.28);
+      border-radius: 4px 16px 4px 16px;
+      background: rgba(255,255,255,0.055);
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      box-shadow: inset 0 0 18px rgba(0,245,255,0.04);
+    }
+
+    .command-box input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0,245,255,0.18), inset 0 0 18px rgba(0,245,255,0.06);
+    }
+
+    .command-box input::placeholder {
+      color: rgba(244,251,255,0.34);
+    }
+
+    .command-box button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border: 0;
+      border-radius: 4px 16px 4px 16px;
+      color: #02030a;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      font-weight: 1000;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(0,245,255,0.22), 0 0 30px rgba(255,43,214,0.14);
+    }
+
+    .result {
+      margin-top: 14px;
+      color: var(--green);
+      font-size: 13px;
+      min-height: 20px;
+      text-shadow: 0 0 12px rgba(57,255,136,0.5);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 22px 60px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(0,245,255,0.16);
+    }
+
+    @media (max-width: 920px) {
+      .hero, .protocol-wall, .console, .doc-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .doc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: 520px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-top: 54px;
+      }
+
+      .hero-card {
+        min-height: 610px;
+      }
+
+      .core {
+        width: 200px;
+        height: 200px;
+      }
+
+      .orbit {
+        width: 300px;
+        height: 300px;
+      }
+
+      .node {
+        width: calc(50% - 34px);
+      }
+
+      .node.n1 { top: 28px; left: 26px; }
+      .node.n2 { top: 28px; right: 26px; }
+      .node.n3 { bottom: 130px; left: 26px; }
+      .node.n4 { bottom: 130px; right: 26px; }
+
+      .ticker, .grid, .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -0.055em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="sigil">玄</div>
+        <span>玄穹智核</span>
+      </div>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#vision">项目愿景</a>
+        <a href="#docs">DOC 文档</a>
+        <a href="#protocol">协议架构</a>
+        <a href="#agents">智能体网络</a>
+        <a href="#roadmap">路线图</a>
+        <button class="wallet-btn" id="walletButton" onclick="connectWallet()">连接钱包</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span>BNB Chain 原生 AI Agent 暗网关已开启</div>
+        <h1><span class="gradient-text">让AI智能体</span><br />在链上签署命运</h1>
+        <p>
+          玄穹智核是一个基于 BNB Chain 的赛博神秘 AI 协作网络：它让自治智能体通过 MCP 调用链上能力，使用 x402 进行微支付结算，借助 ERC-8004 建立身份与声誉，并把可验证记忆沉入 BNB Greenfield。
+        </p>
+        <div class="hero-actions">
+          <button class="primary-btn" onclick="scrollToSection('protocol')">进入协议层</button>
+          <button class="ghost-btn" onclick="scrollToSection('agents')">召唤智能体</button>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="玄穹智核动态仪表盘">
+        <div class="orbit"></div>
+        <div class="core"></div>
+        <div class="node n1"><b>MCP</b>自然语言调用链上工具</div>
+        <div class="node n2"><b>x402</b>智能体微支付结算</div>
+        <div class="node n3"><b>ERC-8004</b>链上身份与声誉</div>
+        <div class="node n4"><b>Greenfield</b>可验证记忆存储</div>
+        <div class="ticker">
+          <div class="metric"><span>智能体状态</span><strong>觉醒中</strong></div>
+          <div class="metric"><span>执行网络</span><strong>BSC / opBNB</strong></div>
+          <div class="metric"><span>协议模式</span><strong>AI-First</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="vision">
+      <div class="section-head">
+        <h2>项目愿景</h2>
+        <p>不是聊天机器人，不是简单钱包助手，而是一组可交易、可协作、可记忆、可验证的链上 AI 生命体。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">01｜神秘任务</span>
+          <h3>暗池式任务委托</h3>
+          <p>用户发布加密任务，智能体根据链上声誉、预算与权限自动竞价接单，任务细节通过权限化上下文逐步揭示。</p>
+        </article>
+        <article class="card">
+          <span class="tag">02｜链上协作</span>
+          <h3>智能体互雇网络</h3>
+          <p>研究、交易、数据清洗、安全审计等智能体可以互相调用，并使用微支付完成逐步结算。</p>
+        </article>
+        <article class="card">
+          <span class="tag">03｜记忆证明</span>
+          <h3>可验证长记忆</h3>
+          <p>关键推理摘要、任务证据与模型输出哈希写入存储层，让 AI 的历史行为可以被追踪和复核。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="docs">
+      <div class="section-head">
+        <h2>DOC 项目文档</h2>
+        <p>这里用用户能看懂的方式解释：这个项目是什么、用了哪些技术、每个协议在系统里负责什么。</p>
+      </div>
+
+      <div class="doc-panel">
+        <article class="doc-intro">
+          <span class="tag">DOCUMENTATION</span>
+          <h3>玄穹智核是什么？</h3>
+          <p>
+            玄穹智核可以理解为一个运行在 BNB Chain 生态上的 AI 智能体任务网络。用户发布任务，AI 智能体读取链上数据、生成分析结果、把关键证据存证，并通过链上支付完成结算。
+          </p>
+          <div class="doc-code">
+用户发布任务 → 智能体读取链上数据 → AI 生成结果 → 结果哈希存证 → 用户确认 → 链上结算
+          </div>
+        </article>
+
+        <div class="doc-grid">
+          <article class="doc-card">
+            <b>MCP｜AI 调用链上工具</b>
+            <p>MCP 是 AI 和区块链工具之间的接口层。它让智能体可以读取钱包余额、交易记录、合约事件，也可以在授权范围内调用链上功能。</p>
+          </article>
+          <article class="doc-card">
+            <b>x402｜智能体支付</b>
+            <p>x402 用来处理按次、按任务、按工具调用的微支付。未来智能体之间互相雇佣、购买数据或调用技能时，可以用它完成自动结算。</p>
+          </article>
+          <article class="doc-card">
+            <b>ERC-8004｜智能体身份</b>
+            <p>ERC-8004 用来让 AI 智能体拥有可发现、可验证、可评分的链上身份。用户可以看到智能体的技能、历史表现和可信度。</p>
+          </article>
+          <article class="doc-card">
+            <b>BNB Greenfield｜记忆与存证</b>
+            <p>Greenfield 用来保存报告、任务证据、推理摘要和文件数据。链上只记录哈希，完整内容存储在去中心化存储层，便于验证和追溯。</p>
+          </article>
+          <article class="doc-card">
+            <b>BSC / opBNB｜执行网络</b>
+            <p>BSC 负责主要资产、合约和结算；opBNB 适合低成本、高频率的任务状态更新、智能体调用和轻量交互。</p>
+          </article>
+          <article class="doc-card">
+            <b>项目第一版怎么用？</b>
+            <ul>
+              <li>连接钱包并发布链上分析任务</li>
+              <li>选择或匹配一个 AI 智能体</li>
+              <li>查看 AI 报告与存证哈希</li>
+              <li>确认结果后释放任务赏金</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocol">
+      <div class="section-head">
+        <h2>最新协议架构</h2>
+      </div>
+
+      <div class="protocol-wall">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <pre>玄穹智核 / 赛博协议握手
+
+> 接入 MCP 上下文网关
+> 读取 BNB Chain 文档、合约、账户与任务状态
+> 注册 ERC-8004 智能体身份
+> 启动 x402 按次付费执行通道
+> 将任务记忆锚定至 Greenfield
+> 在 BSC / opBNB 执行低费率链上操作
+
+状态：霓虹脉冲同步中...</pre>
+        </div>
+
+        <div class="stack-list">
+          <div class="stack-item">
+            <div class="index">一</div>
+            <div>
+              <h3>MCP｜模型上下文协议</h3>
+              <p>作为 AI 与 BNB Chain 工具之间的统一接口，让智能体用自然语言读取数据、调用合约、执行链上动作。</p>
+            </div>
+          </div>
+          <div class="stack-item">
+            <div class="index">二</div>
+            <div>
+              <h3>x402｜智能体支付抽象</h3>
+              <p>用于 AI Agent 的小额、即时、按任务结算，适合自动购买数据、调用工具、支付其他智能体。</p>
+            </div>
+          </div>
+          <div class="stack-item">
+            <div class="index">三</div>
+            <div>
+              <h3>ERC-8004｜智能体身份与声誉</h3>
+              <p>让每个智能体拥有可发现、可验证、可评分的链上身份，形成可信的代理市场。</p>
+            </div>
+          </div>
+          <div class="stack-item">
+            <div class="index">四</div>
+            <div>
+              <h3>BNB Greenfield｜可验证记忆层</h3>
+              <p>存储任务证据、推理摘要、结果哈希与权限化数据，形成“不可轻易篡改”的 AI 记忆库。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents">
+      <div class="section-head">
+        <h2>四类神秘智能体</h2>
+        <p>每个智能体都不是孤岛，而是可被雇佣、可互相调用、可结算收益的链上执行单元。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">观测者</span>
+          <h3>星图索引官</h3>
+          <p>扫描链上数据、社交信号与协议公告，将碎片信息转译成可执行情报。</p>
+        </article>
+        <article class="card">
+          <span class="tag">执行者</span>
+          <h3>影约交易官</h3>
+          <p>在权限边界内执行交换、支付、质押与组合策略，不触碰用户主密钥。</p>
+        </article>
+        <article class="card">
+          <span class="tag">审判者</span>
+          <h3>零知识裁决官</h3>
+          <p>验证任务完成度、证据哈希与智能体声誉，减少黑箱输出带来的信任成本。</p>
+        </article>
+        <article class="card">
+          <span class="tag">记忆者</span>
+          <h3>绿域档案官</h3>
+          <p>把任务轨迹、授权文件和推理摘要写入去中心化存储，支持后续检索与审计。</p>
+        </article>
+        <article class="card">
+          <span class="tag">铸造者</span>
+          <h3>技能铭文官</h3>
+          <p>将高价值智能体技能封装为可许可调用的能力模块，形成可交易的 AI 技能市场。</p>
+        </article>
+        <article class="card">
+          <span class="tag">守门者</span>
+          <h3>权限密钥官</h3>
+          <p>管理任务权限、预算上限、调用频率与风险等级，确保智能体只在允许范围内行动。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-head">
+        <h2>觉醒路线图</h2>
+      </div>
+      <div class="timeline">
+        <div class="phase">
+          <strong>第一阶段｜密钥</strong>
+          <p>完成钱包连接、任务发布、智能体身份注册与基础声誉展示。</p>
+        </div>
+        <div class="phase">
+          <strong>第二阶段｜通道</strong>
+          <p>接入 MCP 工具网关，支持读取链上数据与安全的只读智能体能力。</p>
+        </div>
+        <div class="phase">
+          <strong>第三阶段｜结算</strong>
+          <p>引入 x402 微支付任务流，让智能体按步骤、按结果、按调用次数收款。</p>
+        </div>
+        <div class="phase">
+          <strong>第四阶段｜记忆</strong>
+          <p>将任务记录、证据哈希与权限化文件沉淀至 Greenfield，形成长期智能体档案。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="console">
+        <div>
+          <h2>召唤你的第一个链上智能体</h2>
+          <p>输入一个任务，玄穹智核将生成智能体调用路径。钱包连接已接入真实 EVM 钱包，可连接 MetaMask、Binance Wallet 等支持 BNB Chain 的浏览器钱包。</p>
+        </div>
+        <div class="command-box">
+          <label for="mission">任务密令</label>
+          <input id="mission" placeholder="例如：分析某个BNB链上AI项目的资金流与声誉" />
+          <button onclick="summonAgent()">启动模拟召唤</button>
+          <div class="result" id="result"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 玄穹智核｜BNB Chain AI Agent 赛博概念项目</span>
+    <span>协议关键词：MCP / x402 / ERC-8004 / BNB Greenfield / opBNB / BSC</span>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const BSC_MAINNET = {
+      chainId: "0x38",
+      chainName: "BNB Smart Chain",
+      nativeCurrency: {
+        name: "BNB",
+        symbol: "BNB",
+        decimals: 18
+      },
+      rpcUrls: ["https://bsc-dataseed.binance.org/"],
+      blockExplorerUrls: ["https://bscscan.com"]
+    };
+
+    const BSC_TESTNET = {
+      chainId: "0x61",
+      chainName: "BNB Smart Chain Testnet",
+      nativeCurrency: {
+        name: "tBNB",
+        symbol: "tBNB",
+        decimals: 18
+      },
+      rpcUrls: ["https://data-seed-prebsc-1-s1.binance.org:8545/"],
+      blockExplorerUrls: ["https://testnet.bscscan.com"]
+    };
+
+    const TARGET_CHAIN = BSC_MAINNET;
+
+    function shortAddress(address) {
+      return address.slice(0, 6) + "..." + address.slice(-4);
+    }
+
+    function setWalletButton(text) {
+      const button = document.getElementById("walletButton");
+      if (button) button.textContent = text;
+    }
+
+    async function switchToBnbChain() {
+      try {
+        await window.ethereum.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: TARGET_CHAIN.chainId }]
+        });
+      } catch (error) {
+        if (error.code === 4902) {
+          await window.ethereum.request({
+            method: "wallet_addEthereumChain",
+            params: [TARGET_CHAIN]
+          });
+          return;
+        }
+        throw error;
+      }
+    }
+
+    async function connectWallet() {
+      if (!window.ethereum) {
+        alert("未检测到浏览器钱包。请安装 MetaMask、Binance Wallet，或使用内置 Web3 钱包的浏览器打开页面。");
+        return;
+      }
+
+      try {
+        setWalletButton("连接中...");
+
+        const accounts = await window.ethereum.request({
+          method: "eth_requestAccounts"
+        });
+
+        await switchToBnbChain();
+
+        const account = accounts[0];
+        setWalletButton(shortAddress(account));
+        localStorage.setItem("xuanqiong_wallet", account);
+      } catch (error) {
+        console.error("钱包连接失败：", error);
+        setWalletButton("连接钱包");
+
+        if (error.code === 4001) {
+          alert("你取消了钱包连接请求。");
+        } else {
+          alert("钱包连接失败，请确认钱包已解锁，并允许切换到 BNB Smart Chain。");
+        }
+      }
+    }
+
+    async function restoreWalletState() {
+      if (!window.ethereum) return;
+
+      try {
+        const accounts = await window.ethereum.request({
+          method: "eth_accounts"
+        });
+
+        if (accounts.length > 0) {
+          setWalletButton(shortAddress(accounts[0]));
+          localStorage.setItem("xuanqiong_wallet", accounts[0]);
+        }
+
+        window.ethereum.on?.("accountsChanged", function(accounts) {
+          if (accounts.length === 0) {
+            setWalletButton("连接钱包");
+            localStorage.removeItem("xuanqiong_wallet");
+          } else {
+            setWalletButton(shortAddress(accounts[0]));
+            localStorage.setItem("xuanqiong_wallet", accounts[0]);
+          }
+        });
+
+        window.ethereum.on?.("chainChanged", function() {
+          window.location.reload();
+        });
+      } catch (error) {
+        console.error("读取钱包状态失败：", error);
+      }
+    }
+
+    restoreWalletState();
+
+    function summonAgent() {
+      const input = document.getElementById("mission");
+      const result = document.getElementById("result");
+      const mission = input.value.trim();
+
+      if (!mission) {
+        result.textContent = "请先输入任务密令，智能体才会响应。";
+        return;
+      }
+
+      const routes = [
+        "MCP 读取上下文",
+        "ERC-8004 匹配声誉最高的智能体",
+        "x402 打开微支付通道",
+        "Greenfield 写入任务记忆哈希",
+        "BSC / opBNB 返回执行证明"
+      ];
+
+      result.textContent = "已接收：" + mission + "｜路径：" + routes.join(" → ");
+    }
+  </script>
+</body>
+</html>

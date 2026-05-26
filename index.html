@@ -177,6 +177,47 @@
       text-shadow: 0 0 14px var(--cyan);
     }
 
+    .x-follow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      color: #02030a !important;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--pink), var(--cyan));
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 4px 18px 4px 18px;
+      font-size: 14px;
+      font-weight: 1000;
+      box-shadow: 0 0 22px rgba(255, 43, 214, 0.24), 0 0 30px rgba(0, 245, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .x-follow-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-110%) skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transition: 0.55s ease;
+    }
+
+    .x-follow-btn:hover {
+      transform: translateY(-2px);
+      text-shadow: none !important;
+      box-shadow: 0 0 28px rgba(255, 43, 214, 0.34), 0 0 38px rgba(0, 245, 255, 0.26);
+    }
+
+    .x-follow-btn:hover::before {
+      transform: translateX(110%) skewX(-18deg);
+    }
+
+    .x-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
     .wallet-btn, .primary-btn, .ghost-btn {
       border: 0;
       cursor: pointer;
@@ -893,6 +934,7 @@
         <a href="#protocol">协议架构</a>
         <a href="#agents">智能体网络</a>
         <a href="#roadmap">路线图</a>
+        <a class="x-follow-btn" href="https://x.com/xqzhbnb" target="_blank" rel="noopener noreferrer" aria-label="关注玄穹智核 X 官方账号"><span class="x-icon">𝕏</span>关注 X</a>
         <button class="wallet-btn" id="walletButton" onclick="connectWallet()">连接钱包</button>
       </nav>
     </div>
